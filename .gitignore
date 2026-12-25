@@ -1,0 +1,8 @@
+/build/
+/data/mnist/
+*.o
+*.d
+*.ppm
+__pycache__/
+.pytest_cache/
+*.tmp
