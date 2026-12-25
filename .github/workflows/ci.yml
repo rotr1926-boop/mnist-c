@@ -1,0 +1,29 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  build-and-test:
+    name: Build, unit, integration and sanitizer tests
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Install build and test dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            build-essential pkg-config libsdl2-dev xvfb imagemagick python3
+
+      - name: Build CLI, GUI and tools
+        run: make all gui tools
+
+      - name: Run unit and integration tests
+        run: make test
+
+      - name: Run tests with ASan, UBSan and LSan
+        run: make test-san
